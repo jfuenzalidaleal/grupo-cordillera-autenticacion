@@ -25,6 +25,14 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+@Tag(
+        name = "Autenticación",
+        description = "Endpoints de autenticación y gestión de usuarios"
+)
+
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
@@ -44,6 +52,11 @@ public class AuthController {
     @Autowired
     JwtUtils jwtUtils;
 
+
+    @Operation(
+            summary = "Iniciar sesión",
+            description = "Autentica un usuario y devuelve un token JWT"
+    )
     @PostMapping("/login")
     public ResponseEntity<?> authenticateUser(@RequestBody LoginRequest loginRequest) {
         // Líneas de rastreo en consola
@@ -86,6 +99,10 @@ public class AuthController {
         // 7. Retornar la respuesta HTTP con el payload completo hacia el Frontend
         return ResponseEntity.ok(response);
     }
+    @Operation(
+            summary = "Listar usuarios",
+            description = "Obtiene la lista de usuarios registrados. Requiere rol ADMIN."
+    )
     @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/users")
     public ResponseEntity<?> listarUsuarios(Authentication authentication) {
@@ -147,6 +164,11 @@ public class AuthController {
             );
         }
     }
+
+    @Operation(
+            summary = "Registrar usuario",
+            description = "Crea un nuevo usuario en el sistema. Requiere rol ADMIN."
+    )
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/register")
     public ResponseEntity<?> registerUser(@RequestBody SignupRequest signUpRequest) {
