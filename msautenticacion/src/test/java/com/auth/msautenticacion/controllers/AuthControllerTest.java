@@ -72,8 +72,8 @@ class AuthControllerTest {
         );
 
         loginRequest = new LoginRequest();
-        loginRequest.setUsername("admin");
-        loginRequest.setPassword("pass123");
+        loginRequest.setUsername("elias.admin");
+        loginRequest.setPassword("12345");
     }
 
     // -------------------------------------------------------
