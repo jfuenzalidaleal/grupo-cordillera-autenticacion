@@ -147,6 +147,7 @@ public class AuthController {
             );
         }
     }
+    //hola
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/register")
     public ResponseEntity<?> registerUser(@RequestBody SignupRequest signUpRequest) {
